@@ -20,12 +20,14 @@ namespace QLKS
 
 
         string nguon = @"Data Source=DESKTOP-F7KUH9R\SQLEXPRESS;Initial Catalog=QLKS;Integrated Security=True";
-        string lenh;
-        SqlConnection ketnoi;
-        SqlCommand thuchien;
-        SqlDataReader doc;
-        int i;
-        int dongia = 0;
+        string lenh;           // Lưu câu lệnh SQL
+        SqlConnection ketnoi;  // Đối tượng kết nối database
+        SqlCommand thuchien;   // Đối tượng thực thi câu lệnh SQL
+        SqlDataReader doc;     // Đối tượng đọc dữ liệu từ SQL
+        int i;                 // Biến đếm dòng trong ListView
+        int dongia = 0;        // Lưu đơn giá phòng hiện tại
+
+        // Sự kiện khi Form khởi động - Load danh sách mã phòng lên ComboBox
         private void Form1_Load(object sender, EventArgs e)
         {
             ketnoi = new SqlConnection(nguon);
@@ -42,6 +44,7 @@ namespace QLKS
             ketnoi.Close();
         }
 
+        // Nút Tìm kiếm theo mã phòng - lọc khách hàng theo phòng được chọn
         private void buttontkmaphong_Click(object sender, EventArgs e)
         {
             ketnoi = new SqlConnection(nguon);
@@ -69,6 +72,7 @@ namespace QLKS
             ketnoi.Close();
         }
 
+        // Nút Tìm kiếm theo họ tên - hỗ trợ tìm kiếm
         private void buttontkhoten_Click(object sender, EventArgs e)
         {
             ketnoi = new SqlConnection(nguon);
@@ -85,6 +89,8 @@ namespace QLKS
 
             listViewkhtt.Items.Clear();
             i = 0;
+
+            // Hiển thị kết quả tìm kiếm lên ListView
             while (doc.Read())
             {
                 listViewkhtt.Items.Add(doc[0].ToString());
@@ -97,6 +103,8 @@ namespace QLKS
             ketnoi.Close();
         }
 
+
+        // Nút Tính tiền thanh toán - tính số ngày ở và tổng tiền, cập nhật vào database
         private void buttontthanhtoan_Click(object sender, EventArgs e)
         {
 
@@ -127,7 +135,7 @@ namespace QLKS
 
 
         }
-
+        // Sự kiện khi chọn dòng trên ListView - tự động lấy đơn giá phòng
         private void listViewkhtt_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (listViewkhtt.SelectedItems.Count > 0)
@@ -161,6 +169,9 @@ namespace QLKS
                 }
             }
         }
+
+
+        // Nút In báo cáo - xuất hóa đơn thanh toán qua Crystal Reports
         private void buttoninbaocao_Click(object sender, EventArgs e)
         {
             // Kiểm tra xem đã click chọn dòng nào dưới bảng ListView chưa
@@ -270,5 +281,18 @@ namespace QLKS
             }
         }
 
+        private void buttonexit_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show(
+     "Bạn có chắc muốn thoát không?",
+     "Xác nhận thoát",
+     MessageBoxButtons.YesNo,
+     MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                Application.Exit();
+            }
+        }
     }
     }
