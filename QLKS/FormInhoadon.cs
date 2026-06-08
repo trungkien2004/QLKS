@@ -10,8 +10,10 @@ using System.Windows.Forms;
 
 namespace QLKS
 {
+    // Form hiển thị báo cáo hóa đơn qua CrystalReportViewer
     public partial class FormInhoadon : Form
     {
+     
         public FormInhoadon()
         {
             InitializeComponent();
@@ -26,6 +28,7 @@ namespace QLKS
         {
 
         }
+        // Hàm nhận báo cáo từ Form1 và hiển thị lên CrystalReportViewer
         public void NapBaoCao(RptHoaDon report)
         {
             crystalReportViewerhoadontt.ReportSource = report;
